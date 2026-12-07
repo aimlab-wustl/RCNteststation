@@ -24,7 +24,7 @@ The pipeline:
 3. uses Ax to select additional frequencies that improve the bandwidth estimate, and
 4. verifies the final crossing with a small local sweep.
 
-This creates a closed loop: **select frequency -> measure response -> update model -> select the next frequency**.
+This creates a closed loop: **select frequency → measure response → update model → select the next frequency**.
 
 ## Demonstration Results
 

@@ -4,7 +4,7 @@ title: Analog Input
 sidebar_position: 1
 ---
 
-# NI DAQ -- Analog Input
+# NI DAQ — Analog Input
 
 ## Overview
 
@@ -23,31 +23,31 @@ when source isolation or buffering is useful.
 | Channels | 16 single-ended or 8 differential |
 | Resolution | 16-bit |
 | Max sample rate | 400 kS/s aggregate |
-| Input ranges | +/-0.2V, +/-1V, +/-5V, +/-10V |
+| Input ranges | ±0.2V, ±1V, ±5V, ±10V |
 | CMRR (DC-60Hz) | 100 dB |
-| Input impedance (on) | >10 GOhm in parallel with 100 pF |
-| Noise (10V range) | 295 uVrms |
-| Absolute accuracy (10V range) | 2,710 uV full scale |
-| Absolute accuracy (0.2V range) | 89 uV full scale |
+| Input impedance (on) | >10 GΩ in parallel with 100 pF |
+| Noise (10V range) | 295 µVrms |
+| Absolute accuracy (10V range) | 2,710 µV full scale |
+| Absolute accuracy (0.2V range) | 89 µV full scale |
 | Small signal bandwidth | 1.5 MHz |
 | Overvoltage protection | ±30 V on up to two AI pins while powered |
 
-## Signal Conditioning -- OPA4388 Input Buffer
+## Signal Conditioning — OPA4388 Input Buffer
 
 AI0-AI3 pass through a unity-gain OPA4388IDR buffer on the motherboard. The OPA4388
-is a zero-drift precision op-amp specifically suited for ADC buffering -- its zero-drift
+is a zero-drift precision op-amp specifically suited for ADC buffering — its zero-drift
 architecture eliminates 1/f noise, meaning noise performance stays flat down to DC,
 which is important for low-frequency and DC characterization measurements.
 
 | Parameter | OPA4388 Value |
 |-----------|--------------|
 | Offset voltage | ±2.25 µV typical, ±8 µV maximum |
-| Offset drift | +/-0.005 uV/degC |
-| Noise density | 7 nV/sqrtHz @ 1kHz (no 1/f noise) |
-| Low freq noise | 0.14 uVpp (0.1-10Hz) |
+| Offset drift | ±0.005 µV/°C |
+| Noise density | 7 nV/√Hz @ 1kHz (no 1/f noise) |
+| Low freq noise | 0.14 µVpp (0.1-10Hz) |
 | CMRR | 140 dB |
 | GBW | 10 MHz |
-| Settling time | 2 us to 0.01% |
+| Settling time | 2 µs to 0.01% |
 
 :::caution Buffered-Channel Input Range
 

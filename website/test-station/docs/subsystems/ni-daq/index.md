@@ -4,7 +4,7 @@ title: NI DAQ
 sidebar_position: 2
 ---
 
-# NI DAQ -- NI USB-6212
+# NI DAQ — NI USB-6212
 
 ## Overview
 
@@ -22,14 +22,14 @@ relies on the host PC for sequencing.
 | Analog inputs | 16 single-ended or 8 differential |
 | AI resolution | 16-bit |
 | AI max sample rate | 400 kS/s aggregate |
-| AI input ranges | +/-0.2V, +/-1V, +/-5V, +/-10V |
+| AI input ranges | ±0.2V, ±1V, ±5V, ±10V |
 | AI CMRR (DC-60Hz) | 100 dB |
-| AI absolute accuracy (10V range) | 2,710 uV full scale |
+| AI absolute accuracy (10V range) | 2,710 µV full scale |
 | Analog outputs | 2 (AO0, AO1) |
 | AO resolution | 16-bit |
 | AO max update rate | 250 kS/s per channel |
-| AO output range | +/-10V |
-| AO output impedance | 0.2 Ohm, +/-2 mA drive |
+| AO output range | ±10V |
+| AO output impedance | 0.2 Ω, ±2 mA drive |
 | Digital I/O | 8 lines (P0.0–P0.7) |
 | DIO logic level | 5V |
 | DIO reliable toggle rate | ~1 kHz (software-timed) |
@@ -41,10 +41,10 @@ relies on the host PC for sequencing.
 
 ## Sub-sections
 
-- [Analog Input](./ni-daq-analog-input) -- AI0-15, OPA4388 buffer, `ai.py` API
-- [Analog Output](./ni-daq-analog-output) -- AO0/AO1, `ao.py` API
-- [Digital I/O](./ni-daq-digital-io) -- DIO, level translation, `dio.py` API
-- [PFI](./ni-daq-pfi) -- PFI0-15, counters, `pfi.py` API
+- [Analog Input](./ni-daq-analog-input) — AI0-15, OPA4388 buffer, `ai.py` API
+- [Analog Output](./ni-daq-analog-output) — AO0/AO1, `ao.py` API
+- [Digital I/O](./ni-daq-digital-io) — DIO, level translation, `dio.py` API
+- [PFI](./ni-daq-pfi) — PFI0-15, counters, `pfi.py` API
 
 ## Measured Performance
 

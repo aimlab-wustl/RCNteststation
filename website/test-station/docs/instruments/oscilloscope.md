@@ -5,7 +5,7 @@ sidebar_label: Oscilloscope
 sidebar_position: 2
 ---
 
-# External Instruments -- Oscilloscope
+# External Instruments — Oscilloscope
 
 ## Overview
 

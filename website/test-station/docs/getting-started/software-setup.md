@@ -10,10 +10,10 @@ sidebar_position: 2
 
 ### Required Tools
 
-- **STM32CubeIDE v2.1.1** -- IDE and compiler
-- **STM32CubeMX** -- peripheral configuration
-- **STM32CubeProgrammer** -- connection diagnostics and manual flash
-- **STLINK-V3MINIE** -- SWD debugger
+- **STM32CubeIDE v2.1.1** — IDE and compiler
+- **STM32CubeMX** — peripheral configuration
+- **STM32CubeProgrammer** — connection diagnostics and manual flash
+- **STLINK-V3MINIE** — SWD debugger
 
 ### Get the Firmware
 

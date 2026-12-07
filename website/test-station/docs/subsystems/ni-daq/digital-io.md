@@ -4,7 +4,7 @@ title: Digital I/O
 sidebar_position: 3
 ---
 
-# NI DAQ -- Digital I/O
+# NI DAQ — Digital I/O
 
 ## Overview
 
@@ -18,7 +18,7 @@ USB communication with the DAQ. Testing confirmed a practical toggle rate
 of approximately 1 kHz. For faster pulse generation and hardware-timed
 signals, use the [PFI and counter interface](./ni-daq-pfi).
 
-## Level Translation -- SN74LVC8T245
+## Level Translation — SN74LVC8T245
 
 DIO0-7 pass through an SN74LVC8T245DGVR bidirectional voltage translator.
 The NI DAQ connects to the B side (fixed 5V TTL). The A side faces the DUT bus,
@@ -46,7 +46,7 @@ DIR pin, which is referenced to VCCA.
 | Input low threshold (VIL) | 0.8V max |
 | Input high threshold (VIH) | 2.2V min |
 | Input protection | ±20 V on up to eight pins |
-| Pull-down resistor | 50 kOhm typ |
+| Pull-down resistor | 50 kΩ typ |
 | Reliable toggle rate | ~1 kHz (software-timed) |
 
 ## Python API (`dio.py`)

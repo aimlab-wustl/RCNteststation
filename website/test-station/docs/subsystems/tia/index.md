@@ -4,7 +4,7 @@ title: TIA
 sidebar_position: 6
 ---
 
-# TIA -- Current Measurement
+# TIA — Current Measurement
 
 ## Overview
 
@@ -42,16 +42,16 @@ All ranges have 22 pF feedback capacitors for stability. Calibrated Rf values in
 
 | Range | Rf nominal | Rf calibrated | Full scale | ADC rate | GPIO |
 |-------|-----------|--------------|-----------|---------|------|
-| A_2K | 2 kOhm | -- | +/-1.2 mA | 5 kSPS (OSR_400) | SELA1=0 SELA0=0 |
-| A_20K | 20 kOhm | -- | +/-100 uA | 5 kSPS (OSR_400) | SELA1=0 SELA0=1 |
+| A_2K | 2 kΩ | — | ±1.2 mA | 5 kSPS (OSR_400) | SELA1=0 SELA0=0 |
+| A_20K | 20 kΩ | — | ±100 µA | 5 kSPS (OSR_400) | SELA1=0 SELA0=1 |
 
 **Amp B:**
 
 | Range | Rf nominal | Rf calibrated | Full scale | ADC rate | Noise floor | GPIO |
 |-------|-----------|--------------|-----------|---------|------------|------|
-| B_20K | 20 kOhm | 20,019 Ohm | +/-100 uA | 5 kSPS (OSR_400) | ~16.7 nA | SELB1=0 SELB0=0 |
-| B_200K | 200 kOhm | 196,691 Ohm | +/-10 uA | 0.5 kSPS (OSR_4096) | ~10.4 nA | SELB1=0 SELB0=1 |
-| B_2M | 2 MOhm | 1,868,680 Ohm | +/-1 uA | 0.5 kSPS (OSR_4096) | ~5.0 nA | SELB1=1 SELB0=0 |
+| B_20K | 20 kΩ | 20,019 Ω | ±100 µA | 5 kSPS (OSR_400) | ~16.7 nA | SELB1=0 SELB0=0 |
+| B_200K | 200 kΩ | 196,691 Ω | ±10 µA | 0.5 kSPS (OSR_4096) | ~10.4 nA | SELB1=0 SELB0=1 |
+| B_2M | 2 MΩ | 1,868,680 Ω | ±1 µA | 0.5 kSPS (OSR_4096) | ~5.0 nA | SELB1=1 SELB0=0 |
 
 ### GPIO Pin Assignment
 
@@ -64,7 +64,7 @@ All ranges have 22 pF feedback capacitors for stability. Calibrated Rf values in
 
 ### Output Routing
 
-Amp A output (OUTA) is read differentially on ADS131A04 Chip 2 Channel 3, and Amp B output (OUTB) on Chip 2 Channel 4, both referenced against the 2.5V REGREF. The TIA is inverting -- a positive input current produces a negative output voltage, corrected in the Python conversion.
+Amp A output (OUTA) is read differentially on ADS131A04 Chip 2 Channel 3, and Amp B output (OUTB) on Chip 2 Channel 4, both referenced against the 2.5V REGREF. The TIA is inverting — a positive input current produces a negative output voltage, corrected in the Python conversion.
 
 ## Calibration
 

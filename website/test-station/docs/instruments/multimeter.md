@@ -5,7 +5,7 @@ sidebar_label: Multimeter
 sidebar_position: 4
 ---
 
-# External Instruments -- Multimeter
+# External Instruments — Multimeter
 
 ## Overview
 

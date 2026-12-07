@@ -4,7 +4,7 @@ title: ADC
 sidebar_position: 5
 ---
 
-# ADC -- Precision Voltage Measurement
+# ADC — Precision Voltage Measurement
 
 ## Overview
 
@@ -33,7 +33,7 @@ and a **100 Ω + 10 nF RC input filter**.
 |-----------|-------|
 | Resolution | 24-bit |
 | Channels | 4 differential per chip, 8 total (2 chips) |
-| Input range | +/-4.0V differential (0-4V single-ended) |
+| Input range | ±4.0V differential (0-4V single-ended) |
 | Reference | Internal 4.0V (AVDD=5V) |
 | LSB size | 476 nV |
 | Default data rate | 8.0 kSPS (OSR_256) |
@@ -83,7 +83,7 @@ OSR4096 is preferred when minimum noise is more important than bandwidth.
 | Signal | STM32 Pin | Notes |
 |--------|-----------|-------|
 | SPI2 SCLK | PB13 | Shared by both chips |
-| SPI2 MISO | PB14 | Shared -- one chip active at a time |
+| SPI2 MISO | PB14 | Shared — one chip active at a time |
 | SPI2 MOSI | PB15 | Shared by both chips |
 | CS1 | PE1 | Chip 1, active low |
 | CS2 | PE0 | Chip 2, active low |
@@ -189,11 +189,11 @@ converter noise.
 Detailed filter, buffer, DC-accuracy, and cross-system comparisons are provided
 on the [ADC Characterization](./characterization) page.
 
-**5 kHz sine at 62.5 kSPS** -- clean reconstruction with ~12 samples per cycle over a 5ms window.
+**5 kHz sine at 62.5 kSPS** — clean reconstruction with ~12 samples per cycle over a 5ms window.
 
 ![5kHz sine at 62.5kSPS](../../../static/img/ADS131_5kSin.png)
 
-**10 mVpp signal at ~8 kSPS** -- 10 mVpp signal resolved clearly above the noise floor, with smooth consistent waveform shape across a 0.4s window.
+**10 mVpp signal at ~8 kSPS** — 10 mVpp signal resolved clearly above the noise floor, with smooth consistent waveform shape across a 0.4s window.
 
 ![10mVpp at 8kSPS](../../../static/img/ADS131a04_10mVpp.png)
 

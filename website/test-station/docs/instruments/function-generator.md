@@ -5,7 +5,7 @@ sidebar_label: Function Generator
 sidebar_position: 3
 ---
 
-# External Instruments -- Function Generator
+# External Instruments — Function Generator
 
 ## Overview
 

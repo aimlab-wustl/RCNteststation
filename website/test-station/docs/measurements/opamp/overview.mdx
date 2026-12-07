@@ -44,13 +44,13 @@ zero the DAC before removing V+.
 
 ---
 
-## DC Characterization (`OPA_DC.py` -- `DCTest`)
+## DC Characterization (`OPA_DC.py` — `DCTest`)
 
-**Script:** `measurements/dc.py` -- `DCTest` class
+**Script:** `measurements/dc.py` — `DCTest` class
 
 Three sequential steps: baseline noise floor, coarse sweep (operating range), fine sweep
 (precise gain, Vos, INL). The coarse sweep auto-determines the linear input range, which
-the fine sweep uses directly -- no manual range setting needed.
+the fine sweep uses directly — no manual range setting needed.
 
 ```python
 from measurements.dc import DCTest
@@ -71,24 +71,24 @@ n_avg    = 64     # frames averaged per point
 
 | Parameter | Datasheet spec | Measured | Notes |
 |-----------|---------------|---------|-------|
-| Gain | 11.000 (nominal) | **10.865** | -1.3% -- within 1% resistor tolerance |
-| Vos (fixture) | 0.25 uV typ (chip) | **-1957 uV** | Fixture/resistor limited, not chip Vos |
-| INL | -- | **0.113%** | Asymmetric, steeper near +rail (real RRIO compression) |
-| INL max | -- | **4342 uV out** | Referred to output |
-| Baseline noise | -- | **235 uVrms** | Output node, ADS131 at default OSR |
+| Gain | 11.000 (nominal) | **10.865** | -1.3% — within 1% resistor tolerance |
+| Vos (fixture) | 0.25 µV typ (chip) | **-1957 µV** | Fixture/resistor limited, not chip Vos |
+| INL | — | **0.113%** | Asymmetric, steeper near +rail (real RRIO compression) |
+| INL max | — | **4342 µV out** | Referred to output |
+| Baseline noise | — | **235 µVrms** | Output node, ADS131 at default OSR |
 | Output swing low | 0V (RRIO) | ~0.05V | Rail limit |
 | Output swing high | 5V (RRIO) | ~5.0V | Rail limit |
 
 The Vos measurement reflects the fixture's resistor mismatch, not the chip's true
-offset (0.25 uV typ, far below what this rig can resolve at gain 11 with 1% resistors).
+offset (0.25 µV typ, far below what this rig can resolve at gain 11 with 1% resistors).
 
 ![OPA4388 DC sweep](/img/dc_opa4388.png)
 
 ---
 
-## Common-Mode Range (`OPA_cmr.py` -- `CMRTest`)
+## Common-Mode Range (`OPA_cmr.py` — `CMRTest`)
 
-**Script:** `measurements/cmr.py` -- `CMRTest` class
+**Script:** `measurements/cmr.py` — `CMRTest` class
 
 **Rewire required:** remove Rf and Rg, tie A- directly to Aout (unity gain buffer).
 Sweeps A+ from 0 to Vpos, measures error = Aout - Vin.
@@ -104,20 +104,20 @@ cmr.run_all()
 | Parameter | Datasheet spec | Measured | Notes |
 |-----------|---------------|---------|-------|
 | CMR range | 0 to V+ (RRIO input) | **0.05 to 5.0V** | 50mV error threshold |
-| Error within range (mean) | -- | **-422 uV** | Offset from ADC/DAC mismatch |
-| Error within range (RMS) | -- | **4451 uV** | Dominated by gain-1 noise floor |
+| Error within range (mean) | — | **-422 µV** | Offset from ADC/DAC mismatch |
+| Error within range (RMS) | — | **4451 µV** | Dominated by gain-1 noise floor |
 
 The error at Vin near 0V (78 mV spike visible in plot) and near 5V (-26 mV drop) are
-real rail proximity effects, not ADC clipping -- the error curves smoothly rather than
+real rail proximity effects, not ADC clipping — the error curves smoothly rather than
 pinning flat at a constant value.
 
 ![OPA4388 CMR sweep](/img/cmr_opa4388.png)
 
 ---
 
-## DC PSRR (`OPA_psrr.py` -- `PSRRTest`)
+## DC PSRR (`OPA_psrr.py` — `PSRRTest`)
 
-**Script:** `measurements/psrr_dc.py` -- `PSRRTest` class
+**Script:** `measurements/psrr_dc.py` — `PSRRTest` class
 
 Same gain-11 fixture as DC test. Sweeps V+ from 4.5V to 5.5V while holding the input
 fixed, measures change in output referred back to input.
@@ -133,7 +133,7 @@ psrr.run_all()
 | Parameter | Datasheet spec | Measured | Notes |
 |-----------|---------------|---------|-------|
 | DC PSRR | 130 dB typ | **86.1 dB** | Input-referred, gain=10.86 |
-| V+ sweep range | -- | 4.5 to 5.5V | 1V total variation |
+| V+ sweep range | — | 4.5 to 5.5V | 1V total variation |
 
 The measured 86.1 dB is lower than the datasheet typical (130 dB) primarily because
 the measurement is limited by the DAC80508 reference stability and ADS131 noise floor
@@ -143,11 +143,11 @@ rather than the amplifier itself. The result is a lower bound on the true PSRR.
 
 ---
 
-## Input Bias Current (`OPA_Ib.py` -- `IbTest`)
+## Input Bias Current (`OPA_Ib.py` — `IbTest`)
 
-**Script:** `measurements/ib.py` -- `IbTest` class
+**Script:** `measurements/ib.py` — `IbTest` class
 
-Uses the TIA (OPA3S328, B_2M range, Rf=1.87 MOhm calibrated) to measure the op-amp's
+Uses the TIA (OPA3S328, B_2M range, Rf=1.87 MΩ calibrated) to measure the op-amp's
 input bias current at the non-inverting (A+) and inverting (A-) inputs. The fixture
 disconnects Rg/Rf from A- to isolate the input current path.
 
@@ -163,13 +163,13 @@ ib.run_all()
 |-----------|---------------|---------|-------|
 | Ib+ | 1 pA typ (zero-drift) | **12,755 pA** | TIA noise floor limited |
 | Ib- | 1 pA typ (zero-drift) | **12,766 pA** | TIA noise floor limited |
-| Ios (Ib+ - Ib-) | -- | **-11 pA** | Well within TIA noise -- meaningful |
-| TIA range used | -- | B_2M (1.87 MOhm) | Noise floor ~5 nA |
+| Ios (Ib+ - Ib-) | — | **-11 pA** | Well within TIA noise — meaningful |
+| TIA range used | — | B_2M (1.87 MΩ) | Noise floor ~5 nA |
 
 The absolute Ib values (~12.8 nA) are dominated by the TIA's ~12 nA instrumentation
 offset artifact (documented in the TIA section). The offset is consistent and matches
 the known TIA floor. However, the offset difference Ios = Ib+ - Ib- = -11 pA is
-meaningful -- the common-mode offset cancels, leaving the true differential bias
+meaningful — the common-mode offset cancels, leaving the true differential bias
 current visible below the noise floor.
 
 ---
@@ -182,7 +182,7 @@ Step response uses STM32 GPIO PD9 to generate the input step and the STM32 inter
 (PA1) at 3.2 MSPS via TIM1/TRGO2 and DMA burst capture to record the output. The
 OPA4388 Aout connects to PA1 through a 10k/10k resistor divider (0.5x scaling) to keep
 the output swing within PA1's 3.3V range. 8000 samples are captured per run with 1600
-pre-trigger samples (20%), giving a -500 us to +2000 us window around the step edge.
+pre-trigger samples (20%), giving a -500 µs to +2000 µs window around the step edge.
 
 **Test fixture:**
 ```
@@ -193,27 +193,27 @@ Gain-11 feedback unchanged (Rf=100k, Rg=10k, Vref=2.5V)
 
 Two captures were taken on the OPA4388 at gain 11:
 
-**Capture 1 -- full 3.3V GPIO step on A+:**
+**Capture 1 — full 3.3V GPIO step on A+:**
 
 | Parameter | Value |
 |-----------|-------|
 | Output step size | ~208 mV (reconstructed after divider) |
 | Slew rate | 0.98 V/us |
-| Rise time | under 0.31 us (one sample at 3.2 MSPS -- upper bound) |
+| Rise time | under 0.31 µs (one sample at 3.2 MSPS — upper bound) |
 | Overshoot | 112% |
 | Settling (2%) | beyond 2ms capture window |
 
 ![OPA4388 full step response](/img/step_response.png)
 
-**Capture 2 -- attenuated step via 1k/50 Ohm divider on A+:**
+**Capture 2 — attenuated step via 1k/50 Ω divider on A+:**
 
 | Parameter | Value |
 |-----------|-------|
 | Output step size | ~39 mV |
 | Slew rate | 0.53 V/us |
-| Rise time | 13.4 us |
+| Rise time | 13.4 µs |
 | Overshoot | 80% |
-| Settling (2%) | not within 100 us window |
+| Settling (2%) | not within 100 µs window |
 
 ![OPA4388 reduced step response](/img/step_response_reduced.png)
 

@@ -4,12 +4,12 @@ title: Analog Output
 sidebar_position: 2
 ---
 
-# NI DAQ -- Analog Output
+# NI DAQ — Analog Output
 
 ## Overview
 
-The USB-6212 has two internal 16-bit DAC channels (AO0, AO1) with a +/-10V output
-range. These are available for general-purpose voltage sourcing -- useful for low-channel-count
+The USB-6212 has two internal 16-bit DAC channels (AO0, AO1) with a ±10V output
+range. These are available for general-purpose voltage sourcing — useful for low-channel-count
 biasing, AC stimulus generation, or reference voltages where the 40-channel DAC80508 is not needed.
 
 ## Key Specifications
@@ -18,15 +18,15 @@ biasing, AC stimulus generation, or reference voltages where the 40-channel DAC8
 |-----------|-------|
 | Channels | 2 (AO0, AO1) |
 | Resolution | 16-bit |
-| Output range | +/-10V |
+| Output range | ±10V |
 | Max update rate | 250 kS/s per channel |
-| Output impedance | 0.2 Ohm |
-| Output current drive | +/-2 mA |
-| Absolute accuracy (10V range) | 3,512 uV full scale |
-| Settling time (1 LSB) | 32 us |
+| Output impedance | 0.2 Ω |
+| Output current drive | ±2 mA |
+| Absolute accuracy (10V range) | 3,512 µV full scale |
+| Settling time (1 LSB) | 32 µs |
 | Slew rate | 5 V/us |
-| Power-on state | +/-20 mV |
-| Overdrive protection | +/-30V |
+| Power-on state | ±20 mV |
+| Overdrive protection | ±30V |
 
 ## Python API (`ao.py`)
 

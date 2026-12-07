@@ -32,12 +32,12 @@ and an enable jumper (JP1, JP2, JP5) for independent control.
 |-----------|---------------|-----------------|---------------------|---------------------|
 | Input | 9V (VU) | 9V (VU) | DVDD_3V | AVDD_3V |
 | Output | DVDD_5V | DVDD_3V | DVDD_1V8 (fixed) | 2.500V (fixed) |
-| Output current | 1.5 A max | 1.5 A max | 300 mA max | -- |
-| Dropout voltage | 1.5V at 1.5A | 1.5V at 1.5A | -- | -- |
+| Output current | 1.5 A max | 1.5 A max | 300 mA max | — |
+| Dropout voltage | 1.5V at 1.5A | 1.5V at 1.5A | — | — |
 | Ripple rejection | 75 dB typ | 75 dB typ | Ultra-low noise | Ultra-low noise |
-| Set by | R1=500 Ohm, R2=2K pot | R3=500 Ohm, R4=2K pot | Fixed | Fixed |
-| Initial accuracy | Trimmed to 5.00 V | Trimmed to 3.30 V | -- | ±0.02% (±0.5 mV) |
-| Output formula | Vout = 1.25 x (1 + R2/R1) | Vout = 1.25 x (1 + R4/R3) | -- | -- |
+| Set by | R1=500 Ω, R2=2K pot | R3=500 Ω, R4=2K pot | Fixed | Fixed |
+| Initial accuracy | Trimmed to 5.00 V | Trimmed to 3.30 V | — | ±0.02% (±0.5 mV) |
+| Output formula | Vout = 1.25 x (1 + R2/R1) | Vout = 1.25 x (1 + R4/R3) | — | — |
 
 Trim R2 and R4 to hit exactly 5.00V and 3.30V on first use.
 See [Hardware Setup](../../getting-started/hardware-setup#ldo-voltage-adjustment) for the trimming procedure.

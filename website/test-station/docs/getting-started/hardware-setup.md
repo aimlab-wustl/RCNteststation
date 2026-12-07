@@ -14,13 +14,13 @@ The station accepts **9V DC input**, either from a Rigol DP831 bench supply or a
 
 Two LM1086 LDOs generate the 5V and 3.3V rails using an adjustable resistor divider (R1/R2 for 5V, R3/R4 for 3.3V). Each has a 2K potentiometer that must be trimmed on first use.
 
-1. Connect 9V input -- do **not** connect USB or DUT yet
+1. Connect 9V input — do **not** connect USB or DUT yet
 2. Power on the supply
 3. Measure DVDD_5V at the test point with a DMM
-4. Trim R2 potentiometer until you read **5.00V +/-20mV**
-5. Repeat for DVDD_3V with R4: target **3.30V +/-15mV**
-6. Verify DVDD_1V8 (TPS7A2018, fixed -- no adjustment needed)
-7. Verify the 2.5V reference (ADR4525CRZ): **2.500V +/-5mV**
+4. Trim R2 potentiometer until you read **5.00V ±20mV**
+5. Repeat for DVDD_3V with R4: target **3.30V ±15mV**
+6. Verify DVDD_1V8 (TPS7A2018, fixed — no adjustment needed)
+7. Verify the 2.5V reference (ADR4525CRZ): **2.500V ±5mV**
 8. Disable the bench supply before connecting USB or a DUT.
 
 :::warning USB Latch-Up Risk
@@ -59,36 +59,36 @@ Only one path should be active at a time.
 
 ### DAC Reference Select
 
-A 0 Ohm resistor jumper selects internal or external reference for the DAC80508.
+A 0 Ω resistor jumper selects internal or external reference for the DAC80508.
 When populated, the REF pin connects to the ADR4525CRZ external 2.5V reference.
 When removed, the internal 2.5V reference is used. Both give 0-5V output range (gain=2).
 
-When the 0 Ohm jumper is populated, ensure the firmware and Python driver are
-configured to use the external reference -- two voltage sources contending on the
+When the 0 Ω jumper is populated, ensure the firmware and Python driver are
+configured to use the external reference — two voltage sources contending on the
 REF pin will pull it to an intermediate voltage and corrupt DAC output accuracy.
 On the NI path use `dac_initialize(use_external_ref=True)`. On the STM32 path the
 firmware disables the internal reference when external is selected.
 
 ### DIO Direction and Voltage (SN74LVC8T245)
 
-Two SN74LVC8T245 translators handle DIO -- one for NI DAQ DIO0-7, one for STM32 DIO0-7.
+Two SN74LVC8T245 translators handle DIO — one for NI DAQ DIO0-7, one for STM32 DIO0-7.
 Each has two jumper controls:
 
-**Direction -- NI DAQ translator (JP9, DIR pin referenced to VCCA):**
+**Direction — NI DAQ translator (JP9, DIR pin referenced to VCCA):**
 
 | Jumper | DIR pin | Data flow | Effect |
 |--------|---------|-----------|--------|
 | JP9 populated | HIGH (`VCCA`) | A → B | NI DAQ reads DUT |
 | JP9 removed | LOW (`GND`) | B → A | NI DAQ drives DUT |
 
-**Direction -- STM32 translator (JP33, DIR pin referenced to VCCA):**
+**Direction — STM32 translator (JP33, DIR pin referenced to VCCA):**
 
 | Jumper | DIR pin | Data flow | Effect |
 |--------|---------|-----------|--------|
 | JP33 populated | HIGH (`VCCA`) | A → B | STM32 reads DUT |
 | JP33 removed | LOW (`GND`) | B → A | STM32 drives DUT |
 
-**Voltage -- Side A (DUT-facing):**
+**Voltage — Side A (DUT-facing):**
 
 | Jumper | DUT-side voltage |
 |--------|-----------------|
@@ -111,7 +111,7 @@ Motherboard (4x ZIF40 female)
 ```
 
 1. Select the correct DUT adapter for your package type
-2. Insert DUT into the adapter -- verify pin 1 orientation
+2. Insert DUT into the adapter — verify pin 1 orientation
 3. Connect adapter to the ZIF40 female connector on the daughter board
 4. Connect daughter board to the motherboard ZIF40 connectors
 5. Before applying power, set all DAC outputs to 0V

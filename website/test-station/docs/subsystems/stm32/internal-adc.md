@@ -4,7 +4,7 @@ title: Internal ADC
 sidebar_position: 2
 ---
 
-# STM32 -- Internal ADC
+# STM32 — Internal ADC
 
 ## Overview
 
@@ -24,7 +24,7 @@ low-noise precision ADC.
 
 | Label | STM32 Pin | ADC | Channel |
 |-------|-----------|-----|---------|
-| MCU_ADC1 | PA1 | ADC1 | INP17 -- fast burst capture supported |
+| MCU_ADC1 | PA1 | ADC1 | INP17 — fast burst capture supported |
 | MCU_ADC2 | PA2 | ADC1 | INP14 |
 | MCU_ADC3 | PA3 | ADC1 | INP15 |
 | MCU_ADC4 | PA4 | ADC2 | INP18 |
@@ -40,11 +40,11 @@ low-noise precision ADC.
 | Max burst samples | 8000 per capture |
 | Fast transfer | Approximately 100 ms round trip for 1,000 samples |
 | Trigger source | TIM1/TRGO2 (hardware, no CPU involvement) |
-| DMA | DMA2_Stream0 -> non-cacheable SRAM buffer |
+| DMA | DMA2_Stream0 → non-cacheable SRAM buffer |
 
 ## Fast Burst Capture (PA1)
 
-For transient measurements -- step response, slew rate capture, switching events --
+For transient measurements — step response, slew rate capture, switching events —
 the ADC1/PA1 path uses TIM1/TRGO2 to trigger conversions at precise hardware-clocked
 intervals, with DMA2_Stream0 moving samples directly into a non-cacheable SRAM buffer.
 No CPU involvement during the capture itself.
@@ -70,7 +70,7 @@ In the current firmware, DMA buffers are placed in SRAM3 (D2 domain, 32 KB total
 
 For much larger captures, the buffer can be relocated to **AXI SRAM** (512 KB, D1 domain at
 `0x24000000`), which is also accessible by DMA2. This would allow up to **262,144 samples**
-(~512 KB at uint16), giving 262 ms at 1 MSPS or 82 ms at 3.2 MSPS -- sufficient to capture
+(~512 KB at uint16), giving 262 ms at 1 MSPS or 82 ms at 3.2 MSPS — sufficient to capture
 multi-cycle transients and long settling tails.
 
 ## Firmware
@@ -91,7 +91,7 @@ uint16_t* ADC_Capture_GetBuffer(void);
 
 ## Python API
 
-### Slow reads -- all 4 channels (`stm_adc.py`)
+### Slow reads — all 4 channels (`stm_adc.py`)
 
 ```python
 from hardware.stm_adc import STMADC
@@ -110,7 +110,7 @@ volts, times = adc.read_buffered(channel=1, n=500)
 adc.read_continuous(channel=1, duration=10.0, window_sec=2.0)
 ```
 
-### Fast burst capture -- PA1 only (`stm_adc_fast.py`)
+### Fast burst capture — PA1 only (`stm_adc_fast.py`)
 
 ```python
 from hardware.stm_adc_fast import capture_at_rate, capture

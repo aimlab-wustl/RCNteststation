@@ -4,7 +4,7 @@ title: Digital I/O
 sidebar_position: 1
 ---
 
-# STM32 -- Digital I/O
+# STM32 — Digital I/O
 
 ## Overview
 
@@ -52,7 +52,7 @@ selected by the shunt jumper. All eight lines share one direction setting.
 | SN74LVC8T245 propagation delay | under 10 ns | At 3.3V, well within any application need |
 
 The STM32H743 GPIO speed setting should be set to `GPIO_SPEED_FREQ_VERY_HIGH` for signals
-above a few MHz. The 22 Ohm series resistors limit peak drive current and reduce ringing
+above a few MHz. The 22 Ω series resistors limit peak drive current and reduce ringing
 but do not significantly affect speed at typical load capacitances on the board.
 
 ## Firmware

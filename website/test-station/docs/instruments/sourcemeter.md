@@ -5,7 +5,7 @@ sidebar_label: SourceMeter (SMU)
 sidebar_position: 6
 ---
 
-# External Instruments -- SourceMeter (SMU)
+# External Instruments — SourceMeter (SMU)
 
 ## Overview
 

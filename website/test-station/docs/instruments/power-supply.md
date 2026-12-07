@@ -5,7 +5,7 @@ sidebar_label: Power Supply
 sidebar_position: 5
 ---
 
-# External Instruments -- Power Supply
+# External Instruments — Power Supply
 
 ## Overview
 

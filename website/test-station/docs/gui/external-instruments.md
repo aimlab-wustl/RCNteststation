@@ -5,7 +5,7 @@ sidebar_label: External Instruments
 sidebar_position: 2
 ---
 
-# Station GUI -- External Instruments
+# Station GUI — External Instruments
 
 ## Overview
 

@@ -4,7 +4,7 @@ title: PFI (Timing & Trigger)
 sidebar_position: 4
 ---
 
-# NI DAQ -- PFI and Counters
+# NI DAQ — PFI and Counters
 
 ## Overview
 
@@ -21,7 +21,7 @@ sample clocks, and counter inputs and outputs.
 | Counter base clock | 80 MHz internal |
 | Base clock accuracy | 50 ppm |
 | Counter functions | Pulse generation, edge count, frequency, period, two-edge separation |
-| Default counter output | ctr0 -> PFI12, ctr1 -> PFI13 |
+| Default counter output | ctr0 → PFI12, ctr1 → PFI13 |
 | Input voltage protection | ±20 V on up to eight DIO/PFI pins |
 | Debounce filter | 125 ns, 6.425 µs, 2.56 ms, or disabled |
 
@@ -64,10 +64,10 @@ with nidaqmx.Task() as task:
 
 ### Common Use Cases
 
-- **Synchronized capture** -- trigger AI acquisition from an external event on PFI0
-- **Stimulus + capture** -- generate a step on AO0, trigger ADC capture via PFI
-- **Frequency measurement** -- count edges from an oscillator or clock output
-- **Clock generation** -- provide a precise reference clock to a DUT via PFI output
+- **Synchronized capture** — trigger AI acquisition from an external event on PFI0
+- **Stimulus + capture** — generate a step on AO0, trigger ADC capture via PFI
+- **Frequency measurement** — count edges from an oscillator or clock output
+- **Clock generation** — provide a precise reference clock to a DUT via PFI output
 
 ## Measured Performance
 
