@@ -41,6 +41,7 @@ The STM32 firmware is located in the repository:
 The expected USB identifiers are VID `0483` and PID `5740`. If the COM
 port does not appear, check the USB cable, driver installation, and the
 D+/D− connections on the board.
+
 ---
 
 ## 2. Python Environment
@@ -67,7 +68,7 @@ pip install -r requirements.txt
 ```text
 # DAQ and instrument control
 nidaqmx          # NI USB-6212 control
-pyvisa           # Keithley 2450 VISA interface
+pyvisa           # VISA instruments: Keithley 2450, oscilloscope, function generator
 pyserial         # STM32 USB CDC communication
 
 # Numerical and scientific computing
@@ -133,6 +134,9 @@ keithley = rm.open_resource('USB0::0x05E6::0x2450::04345889::INSTR')
 print(keithley.query('*IDN?'))
 ```
 
+To list every connected bench instrument, run `python -m instruments` from the `python/`
+folder. See [External Instruments](../instruments/instruments-overview).
+
 ---
 
 ## 5. Verify Everything
@@ -174,3 +178,16 @@ DEVICE = "Dev1"              # NI DAQ device name; verify in NI MAX
 STM_COM_PORT = "COM4"        # Replace with the port shown in Device Manager
 DAC_VERSION = "DAC80508"     # "LTC2600" | "AD5676R" | "DAC80508"
 ```
+
+---
+
+## 7. Station GUI
+
+With the drivers installed and `config.py` set, start the GUI from the `python/` folder:
+
+```bash
+cd station_gui
+python run_station_gui.py
+```
+
+See [Station GUI](../gui/gui-overview).

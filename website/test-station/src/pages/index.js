@@ -81,6 +81,8 @@ const experiments = [
 export default function Home() {
   const backPhoto = useBaseUrl('/img/teststation_back.jpg');
   const diagram = useBaseUrl('/img/system-block-diagram.svg');
+  const controlDiagram = useBaseUrl('/img/software-control.svg');
+  const guiShot = useBaseUrl('/img/gui/station_gui_main.png');
 
   return (
     <Layout title="Home" description="A modular board, STM32 firmware, and Python control for repeatable analog and neuromorphic IC characterization">
@@ -165,7 +167,43 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={styles.section}>
+        <section className={styles.section} id="software">
+          <div className={styles.container}>
+            <div className={styles.sectionHeading}>
+              <div>
+                <p className={styles.kicker}>Station GUI and external instruments</p>
+                <h2>Control the board and the bench from Python</h2>
+              </div>
+              <p>
+                The Station GUI sets the bias outputs, plots the acquisition channels live,
+                and reads and writes the digital I/O. The same Python layer also coordinates
+                bench instruments such as oscilloscopes and function generators.
+              </p>
+            </div>
+            <div className={styles.softwareGrid}>
+              <figure className={`${styles.diagramCard} ${styles.softwareCard}`}>
+                <div className={styles.softwareVisual}>
+                  <img src={controlDiagram} alt="Host PC running Python and the Station GUI, controlling the test-station board over USB and external instruments over VISA, both connected to the device under test" loading="lazy" />
+                </div>
+                <figcaption>
+                  <span>Python control</span>
+                  <Link to="/docs/instruments/instruments-overview">External instruments →</Link>
+                </figcaption>
+              </figure>
+              <figure className={`${styles.diagramCard} ${styles.softwareCard}`}>
+                <div className={styles.softwareVisual}>
+                  <img src={guiShot} alt="Station GUI main window with stimulus settings and a live plot of four ADC channels" className={styles.softwareShot} loading="lazy" />
+                </div>
+                <figcaption>
+                  <span>Station GUI · stimulus and live acquisition</span>
+                  <Link to="/docs/gui/gui-overview">Station GUI →</Link>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.sectionAlt}>
           <div className={styles.container}>
             <div className={styles.sectionHeading}>
               <div>
@@ -187,7 +225,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={styles.sectionAlt}>
+        <section className={styles.section}>
           <div className={styles.container}>
             <div className={styles.sectionHeading}>
               <div>

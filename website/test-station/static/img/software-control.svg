@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 474" role="img" aria-labelledby="title desc">
+  <title id="title">Python control of the board and external instruments</title>
+  <desc id="desc">The host PC runs Python scripts and the Station GUI. It controls the test-station board over USB and external bench instruments over VISA. Both connect to the device under test.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c8a9e"/></marker>
+    <style>
+      .head{font:700 21px system-ui,sans-serif;fill:#1e293b}.detail{font:16px system-ui,sans-serif;fill:#334155}
+      .small{font:14px system-ui,sans-serif;fill:#475569}.label{font:600 14px system-ui,sans-serif;fill:#475569}
+      .box{stroke-width:2;rx:14}.wire{fill:none;stroke:#7c8a9e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <!-- Transparent canvas; pale panels keep the text legible on light and dark pages. -->
+
+  <!-- Connections are drawn behind the blocks. -->
+  <path class="wire" d="M220 116 V150 H145 V186"/>
+  <path class="wire" d="M340 116 V150 H415 V186"/>
+  <path class="wire" d="M145 300 V336 H220 V366"/>
+  <path class="wire" d="M415 300 V336 H340 V366"/>
+
+  <!-- Host PC -->
+  <rect x="140" y="20" width="280" height="96" class="box" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="280" y="58" text-anchor="middle" class="head">Host PC</text>
+  <text x="280" y="88" text-anchor="middle" class="detail">Python scripts · Station GUI</text>
+
+  <!-- Test-station board -->
+  <rect x="20" y="190" width="250" height="110" class="box" fill="#e8f3ff" stroke="#3b82f6"/>
+  <text x="145" y="228" text-anchor="middle" class="head">Test-station board</text>
+  <text x="145" y="256" text-anchor="middle" class="detail">STM32H743 · NI USB-6212</text>
+  <text x="145" y="280" text-anchor="middle" class="small">Bias, acquisition, digital I/O</text>
+
+  <!-- External instruments -->
+  <rect x="290" y="190" width="250" height="110" class="box" fill="#f3efff" stroke="#8b5cf6"/>
+  <text x="415" y="228" text-anchor="middle" class="head">External instruments</text>
+  <text x="415" y="256" text-anchor="middle" class="detail">Scope · function generator</text>
+  <text x="415" y="280" text-anchor="middle" class="small">Multimeter · power supply · SMU</text>
+
+  <!-- DUT -->
+  <rect x="140" y="370" width="280" height="84" class="box" fill="#fff0e9" stroke="#f97316"/>
+  <text x="280" y="406" text-anchor="middle" class="head">DUT</text>
+  <text x="280" y="434" text-anchor="middle" class="detail">Device under test</text>
+
+  <!-- Wire labels -->
+  <rect x="62" y="138" width="52" height="26" rx="8" fill="#f8fafc"/>
+  <text x="88" y="156" text-anchor="middle" class="label">USB</text>
+  <rect x="446" y="138" width="56" height="26" rx="8" fill="#f8fafc"/>
+  <text x="474" y="156" text-anchor="middle" class="label">VISA</text>
+</svg>

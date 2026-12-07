@@ -1,0 +1,59 @@
+---
+id: amplifier-bode
+title: Amplifier Bode
+sidebar_label: Amplifier Bode
+sidebar_position: 3
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Station GUI -- Amplifier Bode
+
+## Overview
+
+The Amplifier Bode window runs an [adaptive AC sweep](../automation/adaptive-ac) on the
+test station without bench instruments. NI AO1 drives the sine, NI AI0 reads the amplifier
+output, and two DAC80508 channels set the bias and trim. It uses the STM32 and NI
+connections of the main window. The gain, phase, and model are plotted live after each
+point.
+
+<video controls muted playsInline preload="metadata" poster={useBaseUrl('/img/gui/bode_demo_poster.jpg')} style={{width: '100%', borderRadius: '8px', border: '1px solid var(--ifm-color-emphasis-300)'}}>
+  <source src={useBaseUrl('/img/gui/bode_demo.mp4')} type="video/mp4" />
+</video>
+
+## Circuit
+
+Non-inverting amplifier, MCP6002 in the example:
+
+| Part | Connection | Value |
+|------|------------|-------|
+| R1 | IN- to trim DAC | 1 kΩ |
+| R2 | IN- to OUT | 100 kΩ |
+| Ra | NI AO1 to IN+ | 10 kΩ |
+| Rb | IN+ to bias DAC | 100 Ω |
+
+Nominal gain is 1 + R2/R1 = 101. Ra and Rb reduce the 1 V peak AO sine to about 9.9 mV
+at IN+. The bias DAC sets the DC level (2.5 V), and the trim DAC brings OUT back to the
+bias level.
+
+## Sweep
+
+| Stage | Points | Function |
+|-------|--------|----------|
+| Bias + trim | - | Set bias, trim OUT to the bias level |
+| Passband | 3 | 100, 200, 500 Hz; passband gain and -3 dB target |
+| Coarse | 10 | 1 kHz to 60 kHz, log spaced |
+| Explore | 15 | Where the model is most uncertain |
+| -3 dB focus | 10 | Around the -3 dB crossing |
+| Dense reference | 40 | Optional fixed sweep for comparison |
+
+The point counts, frequency range, circuit values, and selection rule can be changed in
+the window. Run sweep starts the sweep, Stop ends it after the current point, and Measure
+measures one frequency.
+
+## Results
+
+At the end of the sweep, a CSV (settings and every point), the report figure, and a PNG of
+the window are saved to `results/station_gui/bode/`.
+
+![Saved Bode report](/img/gui/bode_report.png)

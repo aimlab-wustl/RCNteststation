@@ -1,0 +1,3 @@
+# Outputs and local settings of the Station GUI and the instrument examples
+results/
+*_settings.json

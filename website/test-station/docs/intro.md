@@ -21,6 +21,11 @@ DUTs connect through a ZIF40 adapter chain -- motherboard to daughter board to
 package-specific adapter -- making it straightforward to swap between device types
 without rewiring the measurement hardware.
 
+The same Python session also coordinates external bench instruments -- oscilloscopes,
+function generators, multimeters, power supplies, and SourceMeters -- for stimulus and
+measurements beyond the board. A Station GUI sets the board outputs, plots the
+acquisition channels live, and controls the instruments from one window.
+
 ## Measurement Capabilities
 
 **MOSFET characterization** is fully implemented and validated. The pipeline extracts
@@ -59,5 +64,7 @@ measured performance results.
 - **Setting up the hardware** -- [Hardware Setup](./getting-started/hardware-setup)
 - **Installing Python and firmware** -- [Software Setup](./getting-started/software-setup)
 - **Understanding the hardware** -- [System Overview](./subsystems/subsystems-overview)
+- **Using the GUI** -- [Station GUI](./gui/gui-overview)
+- **Controlling bench instruments** -- [External Instruments](./instruments/instruments-overview)
 - **Running a MOSFET test** -- [MOSFET Measurements](./measurements/mosfet/mosfet-overview)
 - **Running an op-amp test** -- [Op-Amp Measurements](./measurements/opamp/opamp-overview)

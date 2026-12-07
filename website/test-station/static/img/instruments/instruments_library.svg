@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 396" role="img" aria-labelledby="title desc">
+  <title id="title">Instrument library structure</title>
+  <desc id="desc">A Python script or the Station GUI calls one class per instrument type: Scope, FunctionGenerator, Multimeter, PowerSupply and SMU. One file per brand holds the instrument commands, and PyVISA sends them to the instrument over USB, LAN or GPIB.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c8a9e"/></marker>
+    <style>
+      .head{font:700 21px system-ui,sans-serif;fill:#1e293b}.detail{font:16px system-ui,sans-serif;fill:#334155}
+      .item{font:600 17px system-ui,sans-serif;fill:#1e293b}.file{font:16px ui-monospace,Consolas,Menlo,monospace;fill:#1e293b}
+      .label{font:600 14px system-ui,sans-serif;fill:#475569}
+      .box{stroke-width:2;rx:14}.wire{fill:none;stroke:#7c8a9e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <!-- Transparent canvas; pale panels keep the text legible on light and dark pages. -->
+
+  <!-- Connections -->
+  <path class="wire" d="M230 210 H296"/>
+  <path class="wire" d="M530 210 H596"/>
+  <path class="wire" d="M810 210 H876"/>
+
+  <!-- Python -->
+  <rect x="30" y="160" width="200" height="100" class="box" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="130" y="200" text-anchor="middle" class="head">Python</text>
+  <text x="130" y="230" text-anchor="middle" class="detail">Script or Station GUI</text>
+
+  <!-- One class per type -->
+  <rect x="330" y="14" width="170" height="28" rx="8" fill="#f8fafc"/>
+  <text x="415" y="33" text-anchor="middle" class="label">One class per type</text>
+  <g>
+    <rect x="300" y="54" width="230" height="52" class="box" fill="#e8f3ff" stroke="#3b82f6"/>
+    <text x="415" y="86" text-anchor="middle" class="item">Scope</text>
+    <rect x="300" y="119" width="230" height="52" class="box" fill="#e8f3ff" stroke="#3b82f6"/>
+    <text x="415" y="151" text-anchor="middle" class="item">FunctionGenerator</text>
+    <rect x="300" y="184" width="230" height="52" class="box" fill="#e8f3ff" stroke="#3b82f6"/>
+    <text x="415" y="216" text-anchor="middle" class="item">Multimeter</text>
+    <rect x="300" y="249" width="230" height="52" class="box" fill="#e8f3ff" stroke="#3b82f6"/>
+    <text x="415" y="281" text-anchor="middle" class="item">PowerSupply</text>
+    <rect x="300" y="314" width="230" height="52" class="box" fill="#e8f3ff" stroke="#3b82f6"/>
+    <text x="415" y="346" text-anchor="middle" class="item">SMU</text>
+  </g>
+
+  <!-- One file per brand -->
+  <rect x="620" y="14" width="170" height="28" rx="8" fill="#f8fafc"/>
+  <text x="705" y="33" text-anchor="middle" class="label">One file per brand</text>
+  <g>
+    <rect x="600" y="54" width="210" height="52" class="box" fill="#e6f7f1" stroke="#10b981"/>
+    <text x="705" y="86" text-anchor="middle" class="file">tektronix.py</text>
+    <rect x="600" y="119" width="210" height="52" class="box" fill="#e6f7f1" stroke="#10b981"/>
+    <text x="705" y="151" text-anchor="middle" class="file">keysight.py</text>
+    <rect x="600" y="184" width="210" height="52" class="box" fill="#e6f7f1" stroke="#10b981"/>
+    <text x="705" y="216" text-anchor="middle" class="file">rigol.py</text>
+    <rect x="600" y="249" width="210" height="52" class="box" fill="#e6f7f1" stroke="#10b981"/>
+    <text x="705" y="281" text-anchor="middle" class="file">siglent.py</text>
+    <rect x="600" y="314" width="210" height="52" class="box" fill="#e6f7f1" stroke="#10b981"/>
+    <text x="705" y="346" text-anchor="middle" class="file">keithley.py</text>
+  </g>
+
+  <!-- Instrument -->
+  <rect x="880" y="160" width="210" height="100" class="box" fill="#fff0e9" stroke="#f97316"/>
+  <text x="985" y="200" text-anchor="middle" class="head">Instrument</text>
+  <text x="985" y="230" text-anchor="middle" class="detail">USB · LAN · GPIB</text>
+  <rect x="814" y="170" width="62" height="26" rx="8" fill="#f8fafc"/>
+  <text x="845" y="188" text-anchor="middle" class="label">PyVISA</text>
+</svg>

@@ -126,6 +126,14 @@ const config = {
                 to: '/docs/subsystems/subsystems-overview',
               },
               {
+                label: 'Station GUI',
+                to: '/docs/gui/gui-overview',
+              },
+              {
+                label: 'External Instruments',
+                to: '/docs/instruments/instruments-overview',
+              },
+              {
                 label: 'Measurements',
                 to: '/docs/measurements/measurements-overview',
               },
