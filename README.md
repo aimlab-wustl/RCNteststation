@@ -24,13 +24,23 @@ The [DAC characterization](https://aimlab-wustl.github.io/RCNteststation/docs/su
 
 The [Adaptive AC analysis](https://aimlab-wustl.github.io/RCNteststation/docs/automation/adaptive-ac) page demonstrates an Ax-based Bayesian optimization workflow that adaptively selects frequency points to estimate gain, phase, and −3 dB bandwidth with fewer physical measurements.
 
+## Station GUI and external instruments
+
+The [Station GUI](python/station_gui/) controls the board from one window. It sets the DAC and NI analog outputs, plots the ADC, TIA, and NI analog-input channels live, and reads and writes the digital I/O.
+
+![Station GUI main window](website/test-station/static/img/gui/station_gui_main.png)
+
+The [`python/instruments/`](python/instruments/) library coordinates external bench instruments from the same Python session: oscilloscopes, function generators, multimeters, power supplies, and SourceMeters, with the same functions for each supported brand.
+
+See the [Station GUI](https://aimlab-wustl.github.io/RCNteststation/docs/gui/gui-overview) and [External Instruments](https://aimlab-wustl.github.io/RCNteststation/docs/instruments/instruments-overview) pages.
+
 ## Repository contents
 
 | Path | Contents |
 | --- | --- |
 | [`pcb/`](pcb/) | V3 motherboard schematic and PCB, daughterboard PCB, and fabrication packages |
 | [`firmware/`](firmware/) | STM32 firmware and required vendor libraries |
-| [`python/`](python/) | Hardware drivers and measurement scripts |
+| [`python/`](python/) | Hardware drivers, Station GUI, instrument library, and measurement scripts |
 | [`website/test-station/`](website/test-station/) | System documentation, schematics, and characterization figures |
 
 ## Status
