@@ -6,8 +6,7 @@ This is a Tkinter control panel for every stimulus and acquisition channel on th
 
 ```powershell
 cd python\station_gui
-python run_station_gui.py          # control GUI
-python rc_ladder_live.py           # RC ladder demo (the GUI, preset for the ladder)
+python run_station_gui.py
 ```
 
 It needs the packages already in `requirements.txt`: numpy, scipy, matplotlib, pyserial and nidaqmx, plus pyvisa (and a VISA library) for the external instruments.
@@ -23,7 +22,7 @@ Close any other script that uses the STM32 port (COM4) first. Only one program c
 | **Acquisition** tab | Tick channels to record: ADS131A04 chip 1/2 CH1–4, STM32 ADC PA1–4, NI ai0–7, and **TIA current I_B**. Each channel can have a name for the legend. The tab also has the ADS OSR per chip, the ADS offset-cal file, and NI AI in **Polled** or **Hardware-timed** mode. |
 | **TIA** | Amp B through `hardware/tia.py` and `tia_cal.json`. ADS chip 2 CH4 is converted to µA. The range is B_20K ±100 µA, B_200K ±10 µA or B_2M ±1 µA, and it also sets chip 2 OSR (400 or 4096; the OSR box follows). Current is plotted on a right-hand µA axis. ADS chip 2 CH3 is the raw Amp A output. Amp A has no calibration in `tia.py` yet, so it isn't converted. |
 | **Digital I/O** tab | STM32 PD0–PD7 (outputs), plus PD8/9 and PD12–15 (direction selectable). NI `port0` line0–7 (IN/OUT); line1–3 are locked as *SPI* while the DAC controller is NI DAQ. Board DIO direction and level are also set by the translator jumpers, so match them. |
-| **Plot** | Time window or *Show all*, auto or fixed Y, an option to give the stimulus its own axis, and *Freeze view* so the toolbar zoom and pan work. Dashed `… set` traces are commanded DAC/AO values. Dotted traces are computed overlays, such as a model. |
+| **Plot** | Time window or *Show all*, auto or fixed Y, an option to give the stimulus its own axis, and *Freeze view* so the toolbar zoom and pan work. Dashed `… set` traces are commanded DAC/AO values. |
 | **Save** | **Save plot…** writes PNG, PDF or SVG. **Save data…** writes a CSV in long format with columns `time_s, trace, name, value, unit`. Header lines record the update rate, OSR and each stimulus. |
 | **All outputs 0 V** | Zeros the DAC80508 chain through the active controller and both NI AO channels; waveforms stop. On close, the GUI asks whether to do the same. |
 
@@ -66,7 +65,7 @@ Press **Amplifier Bode…** in the toolbar. It runs an adaptive Bode sweep of an
 
   The other settings are λ, γ, w, the minimum spacing (0.012 decades), and the point counts and range for each rule. Fields the chosen rule doesn't use are greyed out.
 
-The GP fits its noise level from the data (down to about 0.0005 dB). With the old floor of 0.05 dB, σ came out flat along the axis.
+The GP fits its noise level from the data (down to about 0.0005 dB).
 
 **Live view (right):**
 * The gain plot shows the measured points by stage (passband grey, coarse blue, explore cyan, focus orange), the GP mean with its 95% interval, the −3 dB target, the current f−3dB estimate with its 95% interval, the single-pole fit, and the next frequency (dotted).
@@ -82,17 +81,6 @@ The GP fits its noise level from the data (down to about 0.0005 dB). With the ol
 
 **Results:** at the end of a sweep the window saves a CSV (summary, settings and every point), the report PNG and a PNG of the live view to `results/station_gui/bode/`.
 
-## RC ladder demo (`rc_ladder_live.py`)
-
-This opens the same GUI with the ladder set up: DAC 1_1 → R1 → A → R2 → B → R4 ← DAC 1_3, C_A at A, and C_B ∥ R3 at B. It reads ADS chip 1 CH1 = DAC 1_1, CH2 = A, CH3 = B and CH4 = DAC 1_3. It adds an **RC ladder** tab with:
-
-* the circuit with live node voltages
-* **ADC**: OSR and sample rate, with the mean and noise (std over 2 s) of each channel, so you can see what OSR does
-* **Components / model**: R1–R4, C_A and C_B, the time constants, and the DC gains. A black dotted model of A and B is drawn over the data and recomputed every second from the recorded DAC edges.
-* **Run step sequence**: the 4-step demo, with the hold time worked out from τ. Then **Fit** finds R2, R3, R4, C_A and C_B (R1 fixed) from the data.
-
-Everything stays live. You can drag the V1/V2 sliders, put a DAC on a sine, change OSR or the rate, or type new part values, and the model follows. The wiring and parts are at the top of the file.
-
 ## Timing
 
 * The stimulus shapes are **software-timed**. Each update writes one new DC value at the update rate (default 20 Hz). They are meant for slow signals, not as a function generator.
@@ -107,9 +95,8 @@ Everything stays live. You can drag the V1/V2 sliders, put a DAC on a sine, chan
 * `station_gui.py`: window, stimulus blocks, acquisition / DIO tabs, plot, saving. Pin lists and defaults are at the top of the file.
 * `backend.py`: two worker threads (`run_on()` lets other windows run a job in a device thread). `STMWorker` owns the STM32 port (DAC via STM32, ADS131A04, TIA, STM32 ADC and DIO). `NIWorker` owns the USB-6212 (AI, AO, DIO, and DAC via NI).
 * `waveforms.py`: DC, Sine, Square, Triangle, Ramp and Steps
-* `rc_ladder_live.py`: the RC ladder demo
 * `inst_link.py`: connects the External instruments window to the shared `instruments` library in `python/instruments/` (detection and the Scope / FunctionGenerator / Multimeter drivers of each brand). It adds one worker thread per instrument. The same functions can be called from scripts; see `python/instruments/README.md`.
 * `instruments_gui.py`: the External instruments window and its tabs
 * `bode_engine.py`: the Bode measurement, the GP, the acquisition rules and the report figure. No Tk, so it can also be used from a script.
 * `bode_gui.py`: the Amplifier Bode window
-* `*_settings.json`: created on close (ports, controller, channels, names, blocks). A restored block starts at DC 0 V until you press Set or Apply.
+* `station_gui_settings.json`: created on close (ports, controller, channels, names, blocks). A restored block starts at DC 0 V until you press Set or Apply.

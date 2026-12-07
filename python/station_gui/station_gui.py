@@ -516,7 +516,7 @@ class AcqPanel(ttk.Frame):
         self.app.backend.selected = frozenset(k for k, (on, _, _) in self.vars.items() if on.get())
 
     def select(self, key, on=True, alias=None):
-        """Tick / untick an acquisition channel (used by presets such as the RC ladder demo)."""
+        """Tick / untick an acquisition channel."""
         var_on, var_alias, _ = self.vars[key]
         var_on.set(on)
         if alias is not None:
