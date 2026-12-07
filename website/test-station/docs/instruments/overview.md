@@ -32,8 +32,7 @@ pip install pyvisa numpy
 ```
 
 A VISA library is also needed: NI-VISA, Keysight IO Libraries, or TekVISA. Without one,
-install `pyvisa-py pyusb` instead. Keithley 2450, DAQ6510, DMM6500, and DMM7510 must use
-the default command set (Menu → System → Settings → Command Set: SCPI).
+install `pyvisa-py pyusb` instead.
 
 To list the connected instruments, run from the `python/` folder:
 

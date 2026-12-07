@@ -110,32 +110,24 @@ The NI USB-6212 requires the NI-DAQmx driver installed on the host PC.
 
 ---
 
-## 4. NI-VISA for Keithley 2450
+## 4. NI-VISA for External Instruments
 
-The Keithley 2450 SMU is controlled through VISA over USB.
+External instruments (oscilloscope, function generator, multimeter, Keithley 2450 SMU)
+are controlled through VISA.
 
 1. Download **NI-VISA** from [NI Downloads](https://www.ni.com/downloads).
 2. Install it alongside NI-DAQmx.
-3. In NI MAX, verify that the Keithley appears under `Devices and Interfaces --> VISA`.
-4. Use the VISA address:
+3. Connect the instruments and list them from the `python/` folder:
 
-```text
-USB0::0x05E6::0x2450::04345889::INSTR
+```bash
+python -m instruments
 ```
 
-Example Python check:
+Each instrument is listed with its VISA address. See [External Instruments](../instruments/instruments-overview).
 
-```python
-import pyvisa
-
-rm = pyvisa.ResourceManager()
-keithley = rm.open_resource('USB0::0x05E6::0x2450::04345889::INSTR')
-
-print(keithley.query('*IDN?'))
-```
-
-To list every connected bench instrument, run `python -m instruments` from the `python/`
-folder. See [External Instruments](../instruments/instruments-overview).
+The Keithley 2450 is used for the TIA calibration and the DC PSRR test. For a different
+unit, set its VISA address as `KEITHLEY_ADDR` in `hardware/tia.py` and
+`OPATesting/OPA_psrr.py`.
 
 ---
 
@@ -158,13 +150,10 @@ from hardware.cdc_serial import open_port, ping
 open_port()
 print("STM32 alive:", ping())
 
-# Keithley 2450
-import pyvisa
+# External instruments (VISA)
+import instruments as inst
 
-rm = pyvisa.ResourceManager()
-k = rm.open_resource('USB0::0x05E6::0x2450::04345889::INSTR')
-
-print("Keithley:", k.query('*IDN?'))
+inst.detect()
 ```
 
 ---
